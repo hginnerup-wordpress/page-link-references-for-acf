@@ -1,0 +1,158 @@
+# Copyright (C) 2026 Henrik Nørgaard Ginnerup
+# This file is distributed under the GPLv2.
+msgid ""
+msgstr ""
+"Project-Id-Version: ACF Page Link References 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acf-page-link-references\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-07T14:00:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: acf-page-link-references\n"
+
+#. Plugin Name of the plugin
+#: acf-page-link-references.php
+msgid "ACF Page Link References"
+msgstr ""
+
+#. Description of the plugin
+#: acf-page-link-references.php
+msgid "Stores links to this site's pages and posts as references, so they follow a changed slug or site address. ACF Link fields keep the page's ID and the #anchor next to the address; menu items get an optional anchor. Includes a scan and update tool (Tools → Page links (ACF) and WP-CLI `wp acf-page-link-references`) for existing content."
+msgstr ""
+
+#. Author of the plugin
+#: acf-page-link-references.php
+msgid "Henrik Nørgaard Ginnerup"
+msgstr ""
+
+#: includes/admin.php:16
+#: includes/admin.php:17
+#: includes/admin.php:65
+msgid "Page links (ACF)"
+msgstr ""
+
+#: includes/admin.php:66
+msgid "Links to this site's pages and posts are stored with the page's ID, so they follow a changed slug or site address. This list shows every ACF link field value and every menu item."
+msgstr ""
+
+#: includes/admin.php:74
+msgid "Update all references"
+msgstr ""
+
+#: includes/admin.php:77
+#, php-format
+msgid "%d to update."
+msgstr ""
+
+#: includes/admin.php:82
+#: includes/admin.php:103
+msgid "Status"
+msgstr ""
+
+#: includes/admin.php:84
+#: includes/admin.php:93
+msgid "All"
+msgstr ""
+
+#: includes/admin.php:85
+msgid "To update"
+msgstr ""
+
+#: includes/admin.php:89
+msgid "http:// site address"
+msgstr ""
+
+#: includes/admin.php:91
+#: includes/admin.php:104
+msgid "Location"
+msgstr ""
+
+#: includes/admin.php:98
+msgid "Filter"
+msgstr ""
+
+#: includes/admin.php:99
+#, php-format
+msgid "%d rows"
+msgstr ""
+
+#: includes/admin.php:105
+msgid "Address"
+msgstr ""
+
+#: includes/admin.php:114
+msgid "old anchor field"
+msgstr ""
+
+#: includes/admin.php:124
+msgid "Stored http:// site addresses"
+msgstr ""
+
+#: includes/admin.php:125
+msgid "Listed only, never changed here. Store this site's addresses as // (or https:// where // cannot work), never http://."
+msgstr ""
+
+#: includes/admin.php:127
+msgid "None."
+msgstr ""
+
+#: includes/admin.php:147
+#, php-format
+msgid "Updated: %1$d. Remaining: %2$d."
+msgstr ""
+
+#: includes/admin.php:151
+msgid "The update stopped. Reload the page and try again."
+msgstr ""
+
+#: includes/engine.php:122
+msgid "Reference"
+msgstr ""
+
+#: includes/engine.php:123
+msgid "Internal, no reference"
+msgstr ""
+
+#: includes/engine.php:124
+msgid "Target missing"
+msgstr ""
+
+#: includes/engine.php:125
+msgid "Site address without a target"
+msgstr ""
+
+#: includes/engine.php:126
+msgid "External"
+msgstr ""
+
+#: includes/engine.php:133
+msgid "Post meta"
+msgstr ""
+
+#: includes/engine.php:134
+msgid "Options"
+msgstr ""
+
+#: includes/engine.php:135
+msgid "Term meta"
+msgstr ""
+
+#: includes/engine.php:136
+msgid "User meta"
+msgstr ""
+
+#: includes/engine.php:137
+msgid "Menu item"
+msgstr ""
+
+#: includes/menus.php:22
+msgid "Anchor (optional)"
+msgstr ""
+
+#: includes/menus.php:23
+msgid "The section's anchor without #, e.g. teams. The link then goes straight to that section of the page."
+msgstr ""

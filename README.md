@@ -1,0 +1,30 @@
+# ACF Page Link References
+
+Links to this site's pages and posts follow the page. A slug change, a moved site or a switch between `http` and `https` no longer leaves frozen addresses behind. Editors see no new fields.
+
+## Scheme rule
+
+- Link to a page, post or media item **by reference** (its ID), never by a frozen address.
+- Rendered internal links are **root-relative**: `/path/`, `/path/#anchor`.
+- Where this site's address must be stored as a string (rich text, settings), use `//host/...`. Use `https://` only where `//` cannot work (for example structured data). Never store `http://`.
+
+## What it does
+
+- **ACF Link fields** (`acf/update_value/type=link`, `acf/load_value/type=link`): when ACF saves a link to a post of any type on this site (same host or root-relative; resolved with `url_to_postid()`, the front page and `get_page_by_path()`), it adds `post_id` and `fragment` (`?query#anchor`) **inside the same array** and stores `url` root-relative. When ACF loads the field, `url` becomes the post's current permalink, root-relative, plus the fragment. `get_field()`, `get_sub_field()`, Oxygen's ACF bindings and the MyOxygenElements link elements get the usual `{title, url, target}`, with return format `url` too. A trashed or deleted target keeps the stored address. External, `mailto:`, `tel:` and `#anchor` links are stored as typed.
+- **Menus:** page and post items already reference their object. Each such item gets an **Anchor (optional)** field in Appearance → Menus (meta `_acf_page_link_references_anchor`), appended at render. On the front end, post and term item addresses are root-relative. Section links lose `current-menu-item`, `current_page_item` and `aria-current`, so only the page itself is highlighted.
+- **Scan and update**, one engine (`includes/engine.php`) with two front ends:
+  - **Tools → Page links (ACF)** (one page, `manage_options`): every ACF link value (post, term and user meta outside revisions, options of any ACF options post ID, top-level fields and group, repeater and flexible rows alike, found through ACF's `_name` → field key rows) and every menu item. Each row shows its location, address and status: *Reference*, *Internal, no reference*, *Target missing*, *Site address without a target*, *External*. You can filter by status, "To update" or *http:// site address*, and by location. **Update all references** (nonce-protected AJAX, 25 rows a batch) adds the missing references and turns custom menu links to this site's pages into page/post items plus anchor. The page also lists stored `http://` site addresses anywhere in posts, meta and options; it never changes them.
+  - WP-CLI: `wp acf-page-link-references scan [--status=<status>]` and `wp acf-page-link-references migrate [--dry-run] [--legacy-anchor-key=<meta_key>]`. `--legacy-anchor-key` (the admin tool reads the filter `acf_page_link_references_legacy_anchor_key`) moves an earlier site-specific menu anchor meta to this plugin's key.
+
+Danish strings are in `languages/` (`tools/i18n-update`).
+
+## Limits
+
+- Values written outside ACF (`update_post_meta()`, SQL, a WP Migrate find/replace) get their reference only when resaved or after **Update all references** / `wp acf-page-link-references migrate`.
+- Links typed inside rich text (WYSIWYG, post content) are not covered.
+- A custom menu link with a `?query` to an internal page stays a custom link: a page item cannot keep the query. It is listed as *Site address without a target*.
+- Addresses from other plugins or Oxygen dynamic fields (for example the Post Permalink field in a loop) are rendered by those plugins, absolute with the site address's scheme.
+
+## Rollout to an existing site
+
+Link `wp-plugins/acf-page-link-references` into the site's `wp-content/plugins/` (`link-site.mjs`) and activate it. Then run **Tools → Page links (ACF) → Update all references**, or `wp acf-page-link-references migrate --dry-run` followed by `wp acf-page-link-references migrate`. Check that "To update" is 0, and look through the *http:// site address* list.

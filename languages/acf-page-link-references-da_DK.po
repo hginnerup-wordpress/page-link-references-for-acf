@@ -1,0 +1,155 @@
+# Copyright (C) 2026 Henrik Nørgaard Ginnerup
+# This file is distributed under the GPLv2.
+msgid ""
+msgstr ""
+"Project-Id-Version: Link References 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acf-page-link-references\n"
+"POT-Creation-Date: 2026-12-07T14:00:37+00:00\n"
+"PO-Revision-Date: 2026-12-07 14:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Danish\n"
+"Language: da_DK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: acf-page-link-references\n"
+
+#. Plugin Name of the plugin
+#: acf-page-link-references.php
+msgid "ACF Page Link References"
+msgstr "ACF Page Link References"
+
+#. Description of the plugin
+#: acf-page-link-references.php
+msgid "Stores links to this site's pages and posts as references, so they follow a changed slug or site address. ACF Link fields keep the page's ID and the #anchor next to the address; menu items get an optional anchor. Includes a scan and update tool (Tools → Page links (ACF) and WP-CLI `wp acf-page-link-references`) for existing content."
+msgstr "Gemmer links til sitets sider og indlæg som referencer, så de følger med, når en side får ny adresse, eller sitets adresse ændres. ACF-linkfelter gemmer sidens ID og #anker ved siden af adressen; menupunkter får et valgfrit anker. Med et værktøj til at gennemgå og opdatere eksisterende indhold (Værktøjer → Sidelinks (ACF) og WP-CLI `wp acf-page-link-references`)."
+
+#. Author of the plugin
+#: acf-page-link-references.php
+msgid "Henrik Nørgaard Ginnerup"
+msgstr "Henrik Nørgaard Ginnerup"
+
+#: includes/admin.php:16 includes/admin.php:17 includes/admin.php:65
+msgid "Page links (ACF)"
+msgstr "Sidelinks (ACF)"
+
+#: includes/admin.php:66
+msgid "Links to this site's pages and posts are stored with the page's ID, so they follow a changed slug or site address. This list shows every ACF link field value and every menu item."
+msgstr "Links til sitets sider og indlæg gemmes med sidens ID, så de følger med, når en side får ny adresse, eller sitets adresse ændres. Listen viser alle værdier i ACF-linkfelter og alle menupunkter."
+
+#: includes/admin.php:74
+msgid "Update all references"
+msgstr "Opdatér alle referencer"
+
+#: includes/admin.php:77
+#, php-format
+msgid "%d to update."
+msgstr "%d skal opdateres."
+
+#: includes/admin.php:82 includes/admin.php:103
+msgid "Status"
+msgstr "Status"
+
+#: includes/admin.php:84 includes/admin.php:93
+msgid "All"
+msgstr "Alle"
+
+#: includes/admin.php:85
+msgid "To update"
+msgstr "Skal opdateres"
+
+#: includes/admin.php:89
+msgid "http:// site address"
+msgstr "http://-siteadresse"
+
+#: includes/admin.php:91 includes/admin.php:104
+msgid "Location"
+msgstr "Placering"
+
+#: includes/admin.php:98
+msgid "Filter"
+msgstr "Filtrér"
+
+#: includes/admin.php:99
+#, php-format
+msgid "%d rows"
+msgstr "%d rækker"
+
+#: includes/admin.php:105
+msgid "Address"
+msgstr "Adresse"
+
+#: includes/admin.php:114
+msgid "old anchor field"
+msgstr "gammelt ankerfelt"
+
+#: includes/admin.php:124
+msgid "Stored http:// site addresses"
+msgstr "Gemte http://-adresser til sitet"
+
+#: includes/admin.php:125
+msgid "Listed only, never changed here. Store this site's addresses as // (or https:// where // cannot work), never http://."
+msgstr "Vises kun og ændres aldrig her. Gem sitets adresser som // (eller https://, hvor // ikke virker), aldrig som http://."
+
+#: includes/admin.php:127
+msgid "None."
+msgstr "Ingen."
+
+#: includes/admin.php:147
+#, php-format
+msgid "Updated: %1$d. Remaining: %2$d."
+msgstr "Opdateret: %1$d. Tilbage: %2$d."
+
+#: includes/admin.php:151
+msgid "The update stopped. Reload the page and try again."
+msgstr "Opdateringen stoppede. Genindlæs siden, og prøv igen."
+
+#: includes/engine.php:122
+msgid "Reference"
+msgstr "Reference"
+
+#: includes/engine.php:123
+msgid "Internal, no reference"
+msgstr "Intern, uden reference"
+
+#: includes/engine.php:124
+msgid "Target missing"
+msgstr "Mål mangler"
+
+#: includes/engine.php:125
+msgid "Site address without a target"
+msgstr "Siteadresse uden mål"
+
+#: includes/engine.php:126
+msgid "External"
+msgstr "Ekstern"
+
+#: includes/engine.php:133
+msgid "Post meta"
+msgstr "Indlæg og sider"
+
+#: includes/engine.php:134
+msgid "Options"
+msgstr "Indstillinger"
+
+#: includes/engine.php:135
+msgid "Term meta"
+msgstr "Kategorier og termer"
+
+#: includes/engine.php:136
+msgid "User meta"
+msgstr "Brugere"
+
+#: includes/engine.php:137
+msgid "Menu item"
+msgstr "Menupunkt"
+
+#: includes/menus.php:22
+msgid "Anchor (optional)"
+msgstr "Anker (valgfrit)"
+
+#: includes/menus.php:23
+msgid "The section's anchor without #, e.g. teams. The link then goes straight to that section of the page."
+msgstr "Afsnittets anker uden #, f.eks. hold. Linket går så direkte til afsnittet på siden."
