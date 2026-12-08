@@ -1,5 +1,5 @@
 <?php
-namespace AcfPageLinkReferences;
+namespace PageLinkReferencesForAcf;
 
 defined('ABSPATH') || exit;
 

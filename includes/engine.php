@@ -1,5 +1,5 @@
 <?php
-namespace AcfPageLinkReferences;
+namespace PageLinkReferencesForAcf;
 
 defined('ABSPATH') || exit;
 
@@ -119,22 +119,22 @@ function is_http_site_address(string $url): bool
 function status_labels(): array
 {
     return [
-        'reference' => __('Reference', 'acf-page-link-references'),
-        'internal' => __('Internal, no reference', 'acf-page-link-references'),
-        'broken' => __('Target missing', 'acf-page-link-references'),
-        'unresolved' => __('Site address without a target', 'acf-page-link-references'),
-        'external' => __('External', 'acf-page-link-references'),
+        'reference' => __('Reference', 'page-link-references-for-acf'),
+        'internal' => __('Internal, no reference', 'page-link-references-for-acf'),
+        'broken' => __('Target missing', 'page-link-references-for-acf'),
+        'unresolved' => __('Site address without a target', 'page-link-references-for-acf'),
+        'external' => __('External', 'page-link-references-for-acf'),
     ];
 }
 
 function location_labels(): array
 {
     return [
-        'post' => __('Post meta', 'acf-page-link-references'),
-        'option' => __('Options', 'acf-page-link-references'),
-        'term' => __('Term meta', 'acf-page-link-references'),
-        'user' => __('User meta', 'acf-page-link-references'),
-        'menu' => __('Menu item', 'acf-page-link-references'),
+        'post' => __('Post meta', 'page-link-references-for-acf'),
+        'option' => __('Options', 'page-link-references-for-acf'),
+        'term' => __('Term meta', 'page-link-references-for-acf'),
+        'user' => __('User meta', 'page-link-references-for-acf'),
+        'menu' => __('Menu item', 'page-link-references-for-acf'),
     ];
 }
 
@@ -189,7 +189,7 @@ function acf_link_rows(): array
 }
 
 /** Menu items: post/term items are references; custom items are internal, unresolved or external. */
-function menu_rows(?string $legacy_anchor_key = null): array
+function menu_rows(?string $import_anchor_key = null): array
 {
     $rows = [];
     foreach (get_posts(['post_type' => 'nav_menu_item', 'post_status' => 'any', 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC']) as $item) {
@@ -210,15 +210,15 @@ function menu_rows(?string $legacy_anchor_key = null): array
             }
             $url .= $anchor !== '' ? '#' . $anchor : '';
         }
-        $legacy = $legacy_anchor_key ? (string) get_post_meta($item->ID, $legacy_anchor_key, true) : '';
+        $imported = $import_anchor_key ? (string) get_post_meta($item->ID, $import_anchor_key, true) : '';
         $rows[] = ['location' => 'menu', 'object_id' => $item->ID, 'key' => $item->post_title, 'field' => null,
-            'value' => ['url' => $url], 'status' => $status, 'legacy' => $legacy !== ''];
+            'value' => ['url' => $url], 'status' => $status, 'import' => $imported !== ''];
     }
     return $rows;
 }
 
 /** The whole scan: one row per ACF link value and menu item, with status, label and address. */
-function scan(?string $legacy_anchor_key = null): array
+function scan(?string $import_anchor_key = null): array
 {
     $rows = [];
     foreach (acf_link_rows() as $row) {
@@ -228,11 +228,11 @@ function scan(?string $legacy_anchor_key = null): array
         }
         $rows[] = $row;
     }
-    $rows = array_merge($rows, menu_rows($legacy_anchor_key));
+    $rows = array_merge($rows, menu_rows($import_anchor_key));
     foreach ($rows as &$row) {
         $row['url'] = is_array($row['value']) ? (string) ($row['value']['url'] ?? '') : '';
         $row['http'] = is_http_site_address($row['url']);
-        $row['pending'] = $row['status'] === 'internal' || !empty($row['legacy']);
+        $row['pending'] = $row['status'] === 'internal' || !empty($row['import']);
     }
     return $rows;
 }
@@ -248,10 +248,10 @@ function count_statuses(array $rows): array
 }
 
 /** Writes the reference for one pending row. Returns true when something was stored. */
-function migrate_row(array $row, ?string $legacy_anchor_key = null): bool
+function migrate_row(array $row, ?string $import_anchor_key = null): bool
 {
     if ($row['location'] === 'menu') {
-        return migrate_menu_item((int) $row['object_id'], $legacy_anchor_key);
+        return migrate_menu_item((int) $row['object_id'], $import_anchor_key);
     }
     $new = with_reference($row['value']);
     if ($new === $row['value']) {
@@ -266,15 +266,15 @@ function migrate_row(array $row, ?string $legacy_anchor_key = null): bool
     return false;
 }
 
-/** Turns a custom menu item to an internal page into a post item plus anchor; moves a legacy anchor meta. */
-function migrate_menu_item(int $item_id, ?string $legacy_anchor_key = null): bool
+/** Turns a custom menu item to an internal page into a post item plus anchor; imports an anchor stored under another meta key. */
+function migrate_menu_item(int $item_id, ?string $import_anchor_key = null): bool
 {
     $changed = false;
-    if ($legacy_anchor_key) {
-        $legacy = (string) get_post_meta($item_id, $legacy_anchor_key, true);
-        if ($legacy !== '') {
-            update_post_meta($item_id, MENU_ANCHOR_META, sanitize_anchor($legacy));
-            delete_post_meta($item_id, $legacy_anchor_key);
+    if ($import_anchor_key) {
+        $imported = (string) get_post_meta($item_id, $import_anchor_key, true);
+        if ($imported !== '') {
+            update_post_meta($item_id, MENU_ANCHOR_META, sanitize_anchor($imported));
+            delete_post_meta($item_id, $import_anchor_key);
             $changed = true;
         }
     }
@@ -299,15 +299,15 @@ function migrate_menu_item(int $item_id, ?string $legacy_anchor_key = null): boo
 }
 
 /** Processes up to $limit pending rows. Returns ['updated' => n, 'remaining' => n]. */
-function migrate_batch(int $limit = 50, ?string $legacy_anchor_key = null, bool $dry_run = false, ?callable $report = null): array
+function migrate_batch(int $limit = 50, ?string $import_anchor_key = null, bool $dry_run = false, ?callable $report = null): array
 {
-    $pending = array_values(array_filter(scan($legacy_anchor_key), fn($row) => $row['pending']));
+    $pending = array_values(array_filter(scan($import_anchor_key), fn($row) => $row['pending']));
     $updated = 0;
     foreach (array_slice($pending, 0, $limit) as $row) {
         if ($report) {
             $report($row);
         }
-        if (!$dry_run && migrate_row($row, $legacy_anchor_key)) {
+        if (!$dry_run && migrate_row($row, $import_anchor_key)) {
             $updated++;
         }
     }

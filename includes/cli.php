@@ -1,5 +1,5 @@
 <?php
-namespace AcfPageLinkReferences;
+namespace PageLinkReferencesForAcf;
 
 defined('ABSPATH') || exit;
 
@@ -14,12 +14,12 @@ class CLI
      * [--status=<status>]
      * : Only rows with this status (reference, internal, broken, unresolved, external).
      *
-     * [--legacy-anchor-key=<meta_key>]
-     * : Menu item meta key of an earlier anchor field, reported as pending.
+     * [--import-anchor-key=<meta_key>]
+     * : Menu item meta key where another plugin or theme stored anchors; items with one are reported as pending.
      */
     public function scan($args, $assoc)
     {
-        $rows = scan($assoc['legacy-anchor-key'] ?? null);
+        $rows = scan($assoc['import-anchor-key'] ?? null);
         $only = $assoc['status'] ?? '';
         $out = [];
         foreach ($rows as $row) {
@@ -40,22 +40,22 @@ class CLI
      * [--dry-run]
      * : Show what would change.
      *
-     * [--legacy-anchor-key=<meta_key>]
-     * : Move an earlier menu anchor meta key to this plugin's key.
+     * [--import-anchor-key=<meta_key>]
+     * : Import menu anchors stored under another meta key into this plugin's key.
      */
     public function migrate($args, $assoc)
     {
         $dry = \WP_CLI\Utils\get_flag_value($assoc, 'dry-run', false);
-        $legacy = $assoc['legacy-anchor-key'] ?? null;
+        $imported = $assoc['import-anchor-key'] ?? null;
         $report = function (array $row) use ($dry) {
             \WP_CLI::log(($dry ? 'would update  ' : 'update  ') . row_location($row) . '  ' . $row['url']);
         };
         $total = 0;
         do {
-            $result = migrate_batch(100, $legacy, $dry, $report);
+            $result = migrate_batch(100, $imported, $dry, $report);
             $total += $result['updated'];
         } while (!$dry && $result['remaining'] > 0 && $result['updated'] > 0);
-        $this->summary(scan($legacy));
+        $this->summary(scan($imported));
         \WP_CLI::success($dry ? sprintf('%d pending.', $result['remaining']) : sprintf('%d updated, %d still pending.', $total, $result['remaining']));
     }
 
@@ -73,4 +73,4 @@ class CLI
     }
 }
 
-\WP_CLI::add_command('acf-page-link-references', CLI::class);
+\WP_CLI::add_command('page-link-references', CLI::class);
