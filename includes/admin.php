@@ -47,6 +47,7 @@ function render_admin_page(): void
     $rows = scan(import_anchor_key());
     $statuses = status_labels();
     $locations = location_labels();
+    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filters and paging.
     $status = sanitize_key(wp_unslash($_GET['status'] ?? ''));
     $location = sanitize_key(wp_unslash($_GET['location'] ?? ''));
     $counts = count_statuses($rows);
@@ -60,7 +61,8 @@ function render_admin_page(): void
         }
         return $ok && ($location === '' || $row['location'] === $location);
     }));
-    $paged = max(1, (int) ($_GET['paged'] ?? 1));
+    $paged = max(1, absint(wp_unslash($_GET['paged'] ?? 1)));
+    // phpcs:enable WordPress.Security.NonceVerification.Recommended
     $pages = max(1, (int) ceil(count($filtered) / PER_PAGE));
     $shown = array_slice($filtered, ($paged - 1) * PER_PAGE, PER_PAGE);
     ?>
@@ -77,7 +79,9 @@ function render_admin_page(): void
                 <?php esc_html_e('Update all references', 'page-link-references-for-acf'); ?>
             </button>
             <span id="page-link-references-for-acf-progress" aria-live="polite">
-                <?php printf(esc_html__('%d to update.', 'page-link-references-for-acf'), (int) $pending); ?>
+                <?php
+                /* translators: %d: number of references to update */
+                printf(esc_html__('%d to update.', 'page-link-references-for-acf'), (int) $pending); ?>
             </span>
         </p>
         <form method="get">
@@ -99,7 +103,9 @@ function render_admin_page(): void
                 <?php } ?>
             </select>
             <?php submit_button(__('Filter', 'page-link-references-for-acf'), 'secondary', '', false); ?>
-            <span><?php printf(esc_html__('%d rows', 'page-link-references-for-acf'), count($filtered)); ?></span>
+            <span><?php
+                /* translators: %d: number of rows shown */
+                printf(esc_html__('%d rows', 'page-link-references-for-acf'), count($filtered)); ?></span>
         </form>
         <table class="widefat striped" style="margin-top:12px">
             <thead><tr>
@@ -122,7 +128,7 @@ function render_admin_page(): void
             </tbody>
         </table>
         <?php if ($pages > 1) {
-            echo '<p>' . paginate_links(['base' => add_query_arg('paged', '%#%'), 'format' => '', 'current' => $paged, 'total' => $pages]) . '</p>';
+            echo '<p>' . wp_kses_post(paginate_links(['base' => add_query_arg('paged', '%#%'), 'format' => '', 'current' => $paged, 'total' => $pages])) . '</p>';
         } ?>
         <h2><?php esc_html_e('Stored http:// site addresses', 'page-link-references-for-acf'); ?></h2>
         <p><?php esc_html_e('Listed only, never changed here. Store this site\'s addresses as // (or https:// where // cannot work), never http://.', 'page-link-references-for-acf'); ?></p>
@@ -147,7 +153,9 @@ function render_admin_page(): void
             fetch(ajaxurl, {method: 'POST', credentials: 'same-origin', body: body}).then(function (r) { return r.json(); }).then(function (json) {
                 if (!json.success) throw new Error();
                 updated += json.data.updated;
-                progress.textContent = <?php echo wp_json_encode(__('Updated: %1$d. Remaining: %2$d.', 'page-link-references-for-acf')); ?>.replace('%1$d', updated).replace('%2$d', json.data.remaining);
+                progress.textContent = <?php
+                    /* translators: 1: references updated so far, 2: references remaining */
+                    echo wp_json_encode(__('Updated: %1$d. Remaining: %2$d.', 'page-link-references-for-acf')); ?>.replace('%1$d', updated).replace('%2$d', json.data.remaining);
                 if (json.data.remaining > 0 && json.data.updated > 0) return batch();
                 location.reload();
             }).catch(function () {

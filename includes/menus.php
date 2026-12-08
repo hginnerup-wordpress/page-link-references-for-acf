@@ -25,12 +25,12 @@ add_action('wp_nav_menu_item_custom_fields', function ($item_id, $item) {
 }, 10, 2);
 
 add_action('wp_update_nav_menu_item', function ($menu_id, $item_id) {
-    $posted = $_POST['menu-item-plrefs-anchor'] ?? null;
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Appearance → Menus verified its update-nav_menu nonce before saving items.
+    $posted = isset($_POST['menu-item-plrefs-anchor']) ? map_deep(wp_unslash($_POST['menu-item-plrefs-anchor']), 'sanitize_text_field') : null;
     if (!is_array($posted) || !array_key_exists($item_id, $posted) || !current_user_can('edit_theme_options')) {
         return;
     }
-    // Saved from Appearance → Menus, whose own nonce (update-nav_menu) WordPress verified before saving items.
-    $anchor = sanitize_anchor(wp_unslash($posted[$item_id]));
+    $anchor = sanitize_anchor((string) $posted[$item_id]);
     $anchor === '' ? delete_post_meta($item_id, MENU_ANCHOR_META) : update_post_meta($item_id, MENU_ANCHOR_META, $anchor);
 }, 10, 2);
 

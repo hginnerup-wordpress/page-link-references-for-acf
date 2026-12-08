@@ -167,6 +167,7 @@ function acf_link_rows(): array
             FROM $table m $join
             JOIN $table k ON k.$id_col = m.$id_col AND k.meta_key = CONCAT('_', m.meta_key)
             WHERE k.meta_value LIKE 'field\\_%'";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery -- only core table and column names are interpolated; a full scan has nothing to cache.
         foreach ($wpdb->get_results($sql) as $r) {
             $field = acf_field((string) $r->field_key);
             if (($field['type'] ?? '') === 'link') {
@@ -178,6 +179,7 @@ function acf_link_rows(): array
     $sql = "SELECT o.option_name, o.option_value, k.option_value AS field_key FROM $wpdb->options o
         JOIN $wpdb->options k ON k.option_name = CONCAT('_', o.option_name)
         WHERE k.option_value LIKE 'field\\_%'";
+    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- a fixed query on core tables; a full scan has nothing to cache.
     foreach ($wpdb->get_results($sql) as $r) {
         $field = acf_field((string) $r->field_key);
         if (($field['type'] ?? '') === 'link') {
@@ -363,6 +365,7 @@ function http_site_strings(): array
         'options' => "SELECT 0 AS id, option_name AS k, option_value AS v FROM $wpdb->options WHERE option_name NOT LIKE '\\_%%transient\\_%%' AND (option_value LIKE %s OR option_value LIKE %s)",
     ];
     foreach ($queries as $table => $sql) {
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- $sql is one of the fixed queries above, prepared here; a full scan has nothing to cache.
         foreach ($wpdb->get_results($wpdb->prepare($sql, $plain, $json)) as $r) {
             $count = substr_count((string) $r->v, 'http://' . $host) + substr_count((string) $r->v, 'http:\\/\\/' . $host);
             $out[] = ['table' => $table, 'id' => (int) $r->id, 'key' => (string) $r->k, 'count' => $count];

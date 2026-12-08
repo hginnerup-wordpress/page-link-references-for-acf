@@ -5,7 +5,6 @@
  * Description:       Stores links to this site's pages and posts as references, so they follow a changed slug or site address. ACF Link fields keep the page's ID and the #anchor next to the address; menu items get an optional anchor. Includes a scan and update tool (Tools → Page links (ACF) and WP-CLI `wp page-link-references`) for existing content.
  * Version:           1.1.0
  * Requires at least: 6.0
- * Tested up to:      7.1
  * Requires PHP:      8.1
  * Author:            Henrik Nørgaard Ginnerup
  * License:           GPL-2.0-or-later
