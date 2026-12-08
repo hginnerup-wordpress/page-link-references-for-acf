@@ -26,6 +26,10 @@ Editors see no new fields in ACF; links are typed and picked as before. External
 
 Made for Advanced Custom Fields and ACF Pro. Secure Custom Fields uses the same hooks and should work too.
 
+= Development =
+
+Development happens on GitHub: https://github.com/hginnerup-wordpress/page-link-references-for-acf. Bug reports and pull requests are welcome.
+
 == Installation ==
 
 1. Install and activate the plugin. ACF (or ACF Pro, or Secure Custom Fields) must be active for the ACF Link part; menu anchors work without it.

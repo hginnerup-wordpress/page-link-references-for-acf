@@ -1,6 +1,6 @@
 # Page Link References for ACF
 
-Public name on WordPress.org; `readme.txt` is the store page. This file is the repo notes.
+`readme.txt` is the WordPress.org page and user documentation. This file is the developer notes.
 
 Links to this site's pages and posts follow the page. A slug change, a moved site or a switch between `http` and `https` no longer leaves frozen addresses behind. Editors see no new fields.
 
@@ -34,3 +34,11 @@ Danish strings are in `languages/` (`tools/i18n-update`).
 ## Rollout to an existing site
 
 Link `wp-plugins/page-link-references-for-acf` into the site's `wp-content/plugins/` (`link-site.mjs`) and activate it. Then run **Tools → Page links (ACF) → Update all references**, or `wp page-link-references migrate --dry-run` followed by `wp page-link-references migrate`. Check that "To update" is 0, and look through the *http:// site address* list.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Please keep the scheme rule above, run `php -l` with PHP 8.1 or newer, and run [Plugin Check](https://wordpress.org/plugins/plugin-check/) before opening a pull request. Translations: update `languages/` from the `.pot`.
+
+## License
+
+GPL-2.0-or-later. See `LICENSE`.
