@@ -2,9 +2,9 @@
 # This file is distributed under the GPLv2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Link References 1.0.0\n"
+"Project-Id-Version: Page Link References for ACF 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/page-link-references-for-acf\n"
-"POT-Creation-Date: 2026-12-08T08:28:44+00:00\n"
+"POT-Creation-Date: 2026-12-08T12:35:03+00:00\n"
 "PO-Revision-Date: 2026-12-07 14:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Danish\n"
@@ -23,8 +23,8 @@ msgstr "Page Link References for ACF"
 
 #. Plugin URI of the plugin
 #: page-link-references-for-acf.php
-msgid "https://wordpress.org/plugins/page-link-references-for-acf/"
-msgstr "https://wordpress.org/plugins/page-link-references-for-acf/"
+msgid "https://github.com/hginnerup-wordpress/page-link-references-for-acf"
+msgstr "https://github.com/hginnerup-wordpress/page-link-references-for-acf"
 
 #. Description of the plugin
 #: page-link-references-for-acf.php
@@ -36,80 +36,83 @@ msgstr "Gemmer links til sitets sider og indlæg som referencer, så de følger 
 msgid "Henrik Nørgaard Ginnerup"
 msgstr "Henrik Nørgaard Ginnerup"
 
-#: includes/admin.php:16 includes/admin.php:17 includes/admin.php:68
+#: includes/admin.php:16 includes/admin.php:17 includes/admin.php:87
 msgid "Page links (ACF)"
 msgstr "Sidelinks (ACF)"
 
-#: includes/admin.php:69
-msgid "Links to this site's pages and posts are stored with the page's ID, so they follow a changed slug or site address. This list shows every ACF link field value and every menu item."
-msgstr "Links til sitets sider og indlæg gemmes med sidens ID, så de følger med, når en side får ny adresse, eller sitets adresse ændres. Listen viser alle værdier i ACF-linkfelter og alle menupunkter."
-
-#: includes/admin.php:77
-msgid "Update all references"
-msgstr "Opdatér alle referencer"
-
-#: includes/admin.php:80
-#, php-format
-msgid "%d to update."
-msgstr "%d skal opdateres."
-
-#: includes/admin.php:85 includes/admin.php:106
-msgid "Status"
-msgstr "Status"
-
-#: includes/admin.php:87 includes/admin.php:96
-msgid "All"
-msgstr "Alle"
-
-#: includes/admin.php:88
-msgid "To update"
-msgstr "Skal opdateres"
-
-#: includes/admin.php:92
-msgid "http:// site address"
-msgstr "http://-siteadresse"
-
-#: includes/admin.php:94 includes/admin.php:107
-msgid "Location"
-msgstr "Placering"
-
-#: includes/admin.php:101
-msgid "Filter"
-msgstr "Filtrér"
-
-#: includes/admin.php:102
-#, php-format
-msgid "%d rows"
-msgstr "%d rækker"
-
-#: includes/admin.php:108
-msgid "Address"
-msgstr "Adresse"
-
-#: includes/admin.php:117
-msgid "anchor to import"
-msgstr "anker at importere"
-
-#: includes/admin.php:127
-msgid "Stored http:// site addresses"
-msgstr "Gemte http://-adresser til sitet"
-
-#: includes/admin.php:128
-msgid "Listed only, never changed here. Store this site's addresses as // (or https:// where // cannot work), never http://."
-msgstr "Vises kun og ændres aldrig her. Gem sitets adresser som // (eller https://, hvor // ikke virker), aldrig som http://."
-
-#: includes/admin.php:130
-msgid "None."
-msgstr "Ingen."
-
-#: includes/admin.php:150
+#. translators: 1: references updated so far, 2: references remaining
+#: includes/admin.php:35
 #, php-format
 msgid "Updated: %1$d. Remaining: %2$d."
 msgstr "Opdateret: %1$d. Tilbage: %2$d."
 
-#: includes/admin.php:154
+#: includes/admin.php:36
 msgid "The update stopped. Reload the page and try again."
 msgstr "Opdateringen stoppede. Genindlæs siden, og prøv igen."
+
+#: includes/admin.php:88
+msgid "Links to this site's pages and posts are stored with the page's ID, so they follow a changed slug or site address. This list shows every ACF link field value and every menu item."
+msgstr "Links til sitets sider og indlæg gemmes med sidens ID, så de følger med, når en side får ny adresse, eller sitets adresse ændres. Listen viser alle værdier i ACF-linkfelter og alle menupunkter."
+
+#: includes/admin.php:96
+msgid "Update all references"
+msgstr "Opdatér alle referencer"
+
+#. translators: %d: number of references to update
+#: includes/admin.php:101
+#, php-format
+msgid "%d to update."
+msgstr "%d skal opdateres."
+
+#: includes/admin.php:106 includes/admin.php:129
+msgid "Status"
+msgstr "Status"
+
+#: includes/admin.php:108 includes/admin.php:117
+msgid "All"
+msgstr "Alle"
+
+#: includes/admin.php:109
+msgid "To update"
+msgstr "Skal opdateres"
+
+#: includes/admin.php:113
+msgid "http:// site address"
+msgstr "http://-siteadresse"
+
+#: includes/admin.php:115 includes/admin.php:130
+msgid "Location"
+msgstr "Placering"
+
+#: includes/admin.php:122
+msgid "Filter"
+msgstr "Filtrér"
+
+#. translators: %d: number of rows shown
+#: includes/admin.php:125
+#, php-format
+msgid "%d rows"
+msgstr "%d rækker"
+
+#: includes/admin.php:131
+msgid "Address"
+msgstr "Adresse"
+
+#: includes/admin.php:140
+msgid "anchor to import"
+msgstr "anker at importere"
+
+#: includes/admin.php:150
+msgid "Stored http:// site addresses"
+msgstr "Gemte http://-adresser til sitet"
+
+#: includes/admin.php:151
+msgid "Listed only, never changed here. Store this site's addresses as // (or https:// where // cannot work), never http://."
+msgstr "Vises kun og ændres aldrig her. Gem sitets adresser som // (eller https://, hvor // ikke virker), aldrig som http://."
+
+#: includes/admin.php:153
+msgid "None."
+msgstr "Ingen."
 
 #: includes/engine.php:122
 msgid "Reference"

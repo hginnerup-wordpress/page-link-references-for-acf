@@ -25,7 +25,11 @@ add_action('wp_nav_menu_item_custom_fields', function ($item_id, $item) {
 }, 10, 2);
 
 add_action('wp_update_nav_menu_item', function ($menu_id, $item_id) {
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Appearance → Menus verified its update-nav_menu nonce before saving items.
+    // Only the Appearance → Menus form sends the anchors, with its own nonce.
+    if (!isset($_POST['update-nav-menu-nonce'])
+        || !wp_verify_nonce(sanitize_key(wp_unslash($_POST['update-nav-menu-nonce'])), 'update-nav_menu')) {
+        return;
+    }
     $posted = isset($_POST['menu-item-plrefs-anchor']) ? map_deep(wp_unslash($_POST['menu-item-plrefs-anchor']), 'sanitize_text_field') : null;
     if (!is_array($posted) || !array_key_exists($item_id, $posted) || !current_user_can('edit_theme_options')) {
         return;
