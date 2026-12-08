@@ -65,7 +65,7 @@ So the same stored value works on local, staging and live domains, with http and
 = 1.1.1 =
 * The admin tool's script is loaded as a file through `wp_enqueue_script()`.
 * Menu anchors are saved only with a valid Appearance → Menus nonce.
-* The bundled translation is loaded by WordPress itself, which needs WordPress 6.8 or later.
+* WordPress loads the bundled translation itself from version 6.8. Older WordPress shows English until language packs exist.
 
 = 1.1.0 =
 * First public release, renamed from ACF Page Link References.
