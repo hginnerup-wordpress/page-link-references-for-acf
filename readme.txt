@@ -4,7 +4,7 @@ Tags: acf, links, permalinks, menus, migration
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,11 @@ So the same stored value works on local, staging and live domains, with http and
 3. The optional Anchor field on a page item in Appearance → Menus.
 
 == Changelog ==
+
+= 1.1.1 =
+* The admin tool's script is loaded as a file through `wp_enqueue_script()`.
+* Menu anchors are saved only with a valid Appearance → Menus nonce.
+* WordPress loads the bundled translation itself from version 6.8. Older WordPress shows English until language packs exist.
 
 = 1.1.0 =
 * First public release, renamed from ACF Page Link References.

@@ -12,14 +12,30 @@ const ADMIN_PAGE = 'page-link-references-for-acf';
 const PER_PAGE = 100;
 
 add_action('admin_menu', function () {
-    add_management_page(
+    $hook = add_management_page(
         __('Page links (ACF)', 'page-link-references-for-acf'),
         __('Page links (ACF)', 'page-link-references-for-acf'),
         'manage_options',
         ADMIN_PAGE,
         __NAMESPACE__ . '\render_admin_page'
     );
+    add_action('admin_enqueue_scripts', function ($current) use ($hook) {
+        if ($current === $hook) {
+            enqueue_admin_script();
+        }
+    });
 });
+
+function enqueue_admin_script(): void
+{
+    wp_enqueue_script('plrefs-admin', plugins_url('assets/admin.js', __DIR__), [], VERSION, true);
+    wp_localize_script('plrefs-admin', 'plrefsAdmin', [
+        'nonce' => wp_create_nonce('plrefs_migrate'),
+        /* translators: 1: references updated so far, 2: references remaining */
+        'progress' => __('Updated: %1$d. Remaining: %2$d.', 'page-link-references-for-acf'),
+        'stopped' => __('The update stopped. Reload the page and try again.', 'page-link-references-for-acf'),
+    ]);
+}
 
 add_action('wp_ajax_plrefs_migrate', function () {
     check_ajax_referer('plrefs_migrate');
@@ -35,6 +51,7 @@ add_action('wp_ajax_plrefs_migrate', function () {
  */
 function import_anchor_key(): ?string
 {
+    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- plrefs_ is this plugin's prefix.
     $key = apply_filters('plrefs_import_anchor_meta_key', '');
     return is_string($key) && $key !== '' ? $key : null;
 }
@@ -142,29 +159,5 @@ function render_admin_page(): void
             </tbody></table>
         <?php } ?>
     </div>
-    <script>
-    (function () {
-        var button = document.getElementById('page-link-references-for-acf-migrate');
-        var progress = document.getElementById('page-link-references-for-acf-progress');
-        if (!button) return;
-        var updated = 0;
-        function batch() {
-            var body = new URLSearchParams({action: 'plrefs_migrate', _ajax_nonce: <?php echo wp_json_encode(wp_create_nonce('plrefs_migrate')); ?>});
-            fetch(ajaxurl, {method: 'POST', credentials: 'same-origin', body: body}).then(function (r) { return r.json(); }).then(function (json) {
-                if (!json.success) throw new Error();
-                updated += json.data.updated;
-                progress.textContent = <?php
-                    /* translators: 1: references updated so far, 2: references remaining */
-                    echo wp_json_encode(__('Updated: %1$d. Remaining: %2$d.', 'page-link-references-for-acf')); ?>.replace('%1$d', updated).replace('%2$d', json.data.remaining);
-                if (json.data.remaining > 0 && json.data.updated > 0) return batch();
-                location.reload();
-            }).catch(function () {
-                progress.textContent = <?php echo wp_json_encode(__('The update stopped. Reload the page and try again.', 'page-link-references-for-acf')); ?>;
-                button.disabled = false;
-            });
-        }
-        button.addEventListener('click', function () { button.disabled = true; batch(); });
-    })();
-    </script>
     <?php
 }

@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       Page Link References for ACF
- * Plugin URI:        https://wordpress.org/plugins/page-link-references-for-acf/
+ * Plugin URI:        https://github.com/hginnerup-wordpress/page-link-references-for-acf
  * Description:       Stores links to this site's pages and posts as references, so they follow a changed slug or site address. ACF Link fields keep the page's ID and the #anchor next to the address; menu items get an optional anchor. Includes a scan and update tool (Tools → Page links (ACF) and WP-CLI `wp page-link-references`) for existing content.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            Henrik Nørgaard Ginnerup
@@ -17,12 +17,8 @@ namespace PageLinkReferencesForAcf;
 
 defined('ABSPATH') || exit;
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const MENU_ANCHOR_META = '_plrefs_anchor';
-
-add_action('init', function () {
-    load_plugin_textdomain('page-link-references-for-acf', false, dirname(plugin_basename(__FILE__)) . '/languages');
-});
 
 require_once __DIR__ . '/includes/engine.php';
 require_once __DIR__ . '/includes/acf.php';
