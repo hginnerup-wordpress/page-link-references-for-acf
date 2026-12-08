@@ -54,6 +54,12 @@ Yes. Name the meta key with the filter `plrefs_import_anchor_meta_key`, or pass 
 
 So the same stored value works on local, staging and live domains, with http and https. Where an absolute address is required, use WordPress's own functions on the post ID.
 
+== Screenshots ==
+
+1. Tools → Page links (ACF) lists every ACF link value and menu item with its status. One link was saved before the plugin was active, as a full address without a reference.
+2. After Update all references, every link to the site's own pages is a reference and renders root-relative, anchor included.
+3. The optional Anchor field on a page item in Appearance → Menus.
+
 == Changelog ==
 
 = 1.1.0 =

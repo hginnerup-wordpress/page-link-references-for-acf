@@ -4,6 +4,20 @@
 
 Links to this site's pages and posts follow the page. A slug change, a moved site or a switch between `http` and `https` no longer leaves frozen addresses behind. Editors see no new fields.
 
+## Tour
+
+**Tools → Page links (ACF)** lists every ACF link value and menu item. Here one link was saved before the plugin was active, as a full `http://` address:
+
+![Before: one internal link without a reference](.wordpress-org/screenshot-1.png)
+
+**Update all references** stores it as a reference to the page. It now renders root-relative and follows the page:
+
+![After: every internal link is a reference](.wordpress-org/screenshot-2.png)
+
+Page and post items in Appearance → Menus get an optional **Anchor**, so a menu item can open a section of a page and still follow the page:
+
+![The Anchor field on a menu item](.wordpress-org/screenshot-3.png)
+
 ## Scheme rule
 
 - Link to a page, post or media item **by reference** (its ID), never by a frozen address.
@@ -18,7 +32,7 @@ Links to this site's pages and posts follow the page. A slug change, a moved sit
   - **Tools → Page links (ACF)** (one page, `manage_options`): every ACF link value (post, term and user meta outside revisions, options of any ACF options post ID, top-level fields and group, repeater and flexible rows alike, found through ACF's `_name` → field key rows) and every menu item. Each row shows its location, address and status: *Reference*, *Internal, no reference*, *Target missing*, *Site address without a target*, *External*. You can filter by status, "To update" or *http:// site address*, and by location. **Update all references** (nonce-protected AJAX, 25 rows a batch) adds the missing references and turns custom menu links to this site's pages into page/post items plus anchor. The page also lists stored `http://` site addresses anywhere in posts, meta and options; it never changes them.
   - WP-CLI: `wp page-link-references scan [--status=<status>]` and `wp page-link-references migrate [--dry-run] [--import-anchor-key=<meta_key>]`. `--import-anchor-key` (the admin tool reads the filter `plrefs_import_anchor_meta_key`) imports menu anchors stored under another meta key into this plugin's key.
 
-Danish strings are in `languages/` (`tools/i18n-update`).
+Danish strings are in `languages/`.
 
 ## Limits
 
@@ -33,7 +47,7 @@ Danish strings are in `languages/` (`tools/i18n-update`).
 
 ## Rollout to an existing site
 
-Link `wp-plugins/page-link-references-for-acf` into the site's `wp-content/plugins/` (`link-site.mjs`) and activate it. Then run **Tools → Page links (ACF) → Update all references**, or `wp page-link-references migrate --dry-run` followed by `wp page-link-references migrate`. Check that "To update" is 0, and look through the *http:// site address* list.
+Install and activate the plugin. Then run **Tools → Page links (ACF) → Update all references**, or `wp page-link-references migrate --dry-run` followed by `wp page-link-references migrate`. Check that "To update" is 0, and look through the *http:// site address* list.
 
 ## Contributing
 
