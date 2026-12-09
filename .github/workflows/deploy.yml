@@ -1,0 +1,37 @@
+name: Deploy to WordPress.org
+
+# Runs only when the owner publishes a GitHub release, never on push or tag.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Check versions
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Tag, Version header and Stable tag must match
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: bash .github/scripts/check-version.sh "$TAG" page-link-references-for-acf.php readme.txt
+
+  deploy:
+    name: Deploy
+    needs: verify
+    runs-on: ubuntu-latest
+    # Waits for the required reviewer; holds SVN_USERNAME and SVN_PASSWORD.
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: WordPress Plugin Deploy
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: page-link-references-for-acf
+          ASSETS_DIR: .wordpress-org

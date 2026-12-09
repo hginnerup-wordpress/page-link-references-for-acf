@@ -53,6 +53,8 @@ Install and activate the plugin. Then run **Tools → Page links (ACF) → Updat
 
 Bug reports and pull requests are welcome. Please keep the scheme rule above, run `php -l` with PHP 8.1 or newer, and run [Plugin Check](https://wordpress.org/plugins/plugin-check/) before opening a pull request. Translations: update `languages/` from the `.pot`.
 
+Releases are made by the repository owner only: publishing a GitHub release (tag = `Version:` = `Stable tag`, plain `2.0.2`) deploys to WordPress.org after the owner approves it. Contributors and agents prepare the version bump by pull request and never create tags or releases.
+
 ## License
 
 GPL-2.0-or-later. See `LICENSE`.
