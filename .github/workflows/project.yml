@@ -1,0 +1,45 @@
+name: Project board
+
+# Adds every new, reopened or transferred issue to the organisation's
+# project board "Plugins", with a token from the organisation's GitHub App.
+# Without the app's variable or key the job skips with a notice.
+on:
+  issues:
+    types: [opened, reopened, transferred]
+
+permissions: {}
+
+jobs:
+  add:
+    name: Add to the board
+    if: ${{ github.repository_owner == 'hginnerup-wordpress' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the app settings
+        id: app
+        env:
+          APP_ID: ${{ vars.PROJECT_APP_ID }}
+          HAS_KEY: ${{ secrets.PROJECT_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ -n "$APP_ID" ] && [ "$HAS_KEY" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Project board::PROJECT_APP_ID or PROJECT_APP_PRIVATE_KEY is not set; the issue was not added to the board."
+          fi
+
+      - name: Create an app token
+        id: token
+        if: ${{ steps.app.outputs.ready == 'true' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.PROJECT_APP_ID }}
+          private-key: ${{ secrets.PROJECT_APP_PRIVATE_KEY }}
+          owner: hginnerup-wordpress
+
+      - name: Add the issue to the board
+        if: ${{ steps.app.outputs.ready == 'true' }}
+        uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2.0.1
+        with:
+          project-url: https://github.com/orgs/hginnerup-wordpress/projects/1
+          github-token: ${{ steps.token.outputs.token }}
