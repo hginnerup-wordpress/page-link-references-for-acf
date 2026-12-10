@@ -19,13 +19,13 @@ jobs:
       - name: Check the app settings
         id: app
         env:
-          APP_ID: ${{ vars.PROJECT_APP_ID }}
+          CLIENT_ID: ${{ vars.PROJECT_APP_CLIENT_ID }}
           HAS_KEY: ${{ secrets.PROJECT_APP_PRIVATE_KEY != '' }}
         run: |
-          if [ -n "$APP_ID" ] && [ "$HAS_KEY" = "true" ]; then
+          if [ -n "$CLIENT_ID" ] && [ "$HAS_KEY" = "true" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice title=Project board::PROJECT_APP_ID or PROJECT_APP_PRIVATE_KEY is not set; the issue was not added to the board."
+            echo "::notice title=Project board::PROJECT_APP_CLIENT_ID or PROJECT_APP_PRIVATE_KEY is not set; the issue was not added to the board."
           fi
 
       - name: Create an app token
@@ -33,7 +33,7 @@ jobs:
         if: ${{ steps.app.outputs.ready == 'true' }}
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.PROJECT_APP_ID }}
+          client-id: ${{ vars.PROJECT_APP_CLIENT_ID }}
           private-key: ${{ secrets.PROJECT_APP_PRIVATE_KEY }}
           owner: hginnerup-wordpress
 
