@@ -34,7 +34,7 @@ concurrency:
 jobs:
   compat:
     name: Compatibility
-    uses: hginnerup-wordpress/.github/.github/workflows/wordpress-compat.yml@1fef85537539de8ab606812819ddb1e4b5aa95c5
+    uses: hginnerup-wordpress/.github/.github/workflows/wordpress-compat.yml@0adcec198afd2155d78cb6938ebe8bfeb3b6e70b
     permissions:
       contents: write # the "Tested up to" commit on main
       issues: write # the failure issue
