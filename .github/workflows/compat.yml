@@ -34,14 +34,13 @@ concurrency:
 jobs:
   compat:
     name: Compatibility
-    uses: hginnerup-wordpress/.github/.github/workflows/wordpress-compat.yml@2400f7d6f86e63ef2f6ffe267dfdcd64e0e8df39
+    uses: hginnerup-wordpress/.github/.github/workflows/wordpress-compat.yml@1fef85537539de8ab606812819ddb1e4b5aa95c5
     permissions:
       contents: write # the "Tested up to" commit on main
       issues: write # the failure issue
       actions: write # failing job names for the issue; re-enables the schedule
     secrets:
       CI_VENDOR_DEPLOY_KEY: ${{ secrets.CI_VENDOR_DEPLOY_KEY }}
-      ACF_PRO_KEY: ${{ secrets.ACF_PRO_KEY }}
     with:
       slug: page-link-references-for-acf
       main-file: page-link-references-for-acf.php
