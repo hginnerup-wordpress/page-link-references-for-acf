@@ -1,0 +1,51 @@
+name: WordPress compatibility
+
+# Tests the plugin on the newest WordPress and keeps "Tested up to" current. The steps are in the
+# organisation's shared workflow (hginnerup-wordpress/.github, wordpress-compat.yml); the plugin's
+# own fixtures and checks are in tests/. See README.md, "Automatic tests".
+on:
+  schedule:
+    - cron: '23 4 * * 1' # Mondays: is there a newer WordPress than "Tested up to"?
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run the tests even when "Tested up to" is the newest WordPress
+        type: boolean
+        default: false
+      dry-run:
+        description: Test only. No readme commit, no issue, nothing sent to WordPress.org
+        type: boolean
+        default: false
+      pretend-tested-up-to:
+        description: Test input. Treat "Tested up to" as this older version
+        type: string
+        default: ''
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-compat-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  compat:
+    name: Compatibility
+    uses: hginnerup-wordpress/.github/.github/workflows/wordpress-compat.yml@0b318f298dfe854b14eae8d19673c7a014f0089b
+    permissions:
+      contents: write # the "Tested up to" commit on main
+      issues: write # the failure issue
+      actions: read # names of failing jobs for the issue
+    secrets:
+      CI_VENDOR_DEPLOY_KEY: ${{ secrets.CI_VENDOR_DEPLOY_KEY }}
+      ACF_PRO_KEY: ${{ secrets.ACF_PRO_KEY }}
+    with:
+      slug: page-link-references-for-acf
+      main-file: page-link-references-for-acf.php
+      stacks: '["acf-pro","scf"]'
+      force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+      pretend-tested-up-to: ${{ github.event_name == 'workflow_dispatch' && inputs.pretend-tested-up-to || '' }}

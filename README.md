@@ -49,6 +49,20 @@ Danish strings are in `languages/`.
 
 Install and activate the plugin. Then run **Tools → Page links (ACF) → Update all references**, or `wp page-link-references migrate --dry-run` followed by `wp page-link-references migrate`. Check that "To update" is 0, and look through the *http:// site address* list.
 
+## Automatic tests
+
+`.github/workflows/compat.yml` runs the organisation's shared compatibility workflow ([hginnerup-wordpress/.github](https://github.com/hginnerup-wordpress/.github)):
+
+- **When:** every Monday, on pushes to `main`, on pull requests from branches of this repository (never from forks), and when started by hand under Actions.
+- **Weekly:** it compares the newest WordPress with `Tested up to` in `readme.txt`. With nothing new it stops.
+- **What:** on a fresh install of the newest WordPress, with the lowest and highest supported PHP: `php -l`, Plugin Check, activation, no PHP warnings or notices from the plugin, and the plugin's own checks in `tests/ci/run.sh`:
+- without ACF: the plugin and its Tools page load;
+- with ACF Pro and with Secure Custom Fields: a Link field saved with a full URL is stored as a reference, and after the target page's slug changes the link and a menu item with an anchor point to the new address.
+- **On a pass with a newer WordPress:** it commits `Tested up to` to `readme.txt` on `main`. When the plugin is on WordPress.org and nothing but `readme.txt` and `.wordpress-org/` changed since the last release, it sends only `readme.txt` (and the assets) to WordPress.org, from the environment `wordpress-org-readme`. Code and versions only change with a release.
+- **On a failure:** it opens an issue named after the WordPress version, or updates the open one.
+
+Tests with licensed packages (Oxygen, ACF Pro) need organisation secrets. Without them those tests are skipped with a note, and `Tested up to` stays as it is. The test files in `tests/` are not part of the plugin package.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. Please keep the scheme rule above, run `php -l` with PHP 8.1 or newer, and run [Plugin Check](https://wordpress.org/plugins/plugin-check/) before opening a pull request. Translations: update `languages/` from the `.pot`.
