@@ -34,11 +34,11 @@ concurrency:
 jobs:
   compat:
     name: Compatibility
-    uses: hginnerup-wordpress/.github/.github/workflows/wordpress-compat.yml@0b318f298dfe854b14eae8d19673c7a014f0089b
+    uses: hginnerup-wordpress/.github/.github/workflows/wordpress-compat.yml@2400f7d6f86e63ef2f6ffe267dfdcd64e0e8df39
     permissions:
       contents: write # the "Tested up to" commit on main
       issues: write # the failure issue
-      actions: read # names of failing jobs for the issue
+      actions: write # failing job names for the issue; re-enables the schedule
     secrets:
       CI_VENDOR_DEPLOY_KEY: ${{ secrets.CI_VENDOR_DEPLOY_KEY }}
       ACF_PRO_KEY: ${{ secrets.ACF_PRO_KEY }}
