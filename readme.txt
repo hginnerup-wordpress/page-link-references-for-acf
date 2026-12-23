@@ -4,7 +4,7 @@ Tags: acf, links, permalinks, menus, migration
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,9 @@ So the same stored value works on local, staging and live domains, with http and
 3. The optional Anchor field on a page item in Appearance → Menus.
 
 == Changelog ==
+
+= 1.1.2 =
+* Oxygen 6 and Breakdance: the Post Permalink dynamic field prints a root-relative address on the front end, like menu items and Link fields, so post grids keep working after the site moves. Feeds keep the full address.
 
 = 1.1.1 =
 * The admin tool's script is loaded as a file through `wp_enqueue_script()`.
