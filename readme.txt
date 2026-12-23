@@ -62,6 +62,9 @@ So the same stored value works on local, staging and live domains, with http and
 
 == Changelog ==
 
+= Unreleased =
+* Oxygen 6 and Breakdance: the Post Permalink dynamic field prints a root-relative address on the front end, like menu items and Link fields, so post grids keep working after the site moves. Feeds keep the full address.
+
 = 1.1.1 =
 * The admin tool's script is loaded as a file through `wp_enqueue_script()`.
 * Menu anchors are saved only with a valid Appearance → Menus nonce.

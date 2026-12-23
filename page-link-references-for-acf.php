@@ -23,6 +23,7 @@ const MENU_ANCHOR_META = '_plrefs_anchor';
 require_once __DIR__ . '/includes/engine.php';
 require_once __DIR__ . '/includes/acf.php';
 require_once __DIR__ . '/includes/menus.php';
+require_once __DIR__ . '/includes/oxygen.php';
 require_once __DIR__ . '/includes/admin.php';
 if (defined('WP_CLI') && WP_CLI) {
     require_once __DIR__ . '/includes/cli.php';
